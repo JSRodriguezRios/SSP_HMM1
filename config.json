@@ -1,0 +1,14 @@
+{
+    "description": "Spot-only daily HMM crypto strategy for BTCUSDT, ETHUSDT, SOLUSDT, and BNBUSDT using precomputed Object Store signals.",
+    "algorithm-language": "Python",
+    "parameters": {
+        "start_date": "2025-05-06",
+        "end_date": "2026-01-15",
+        "initial_cash": "100000",
+        "account_currency": "USDT",
+        "threshold": "0.70",
+        "max_asset_weight": "0.25",
+        "signal_key": "hmm_signals.csv"
+    },
+    "local-id": 153579828
+}

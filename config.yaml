@@ -1,0 +1,52 @@
+project:
+  name: SSP_HMM
+  timezone: UTC
+
+assets:
+  - BTCUSDT
+  - ETHUSDT
+  - SOLUSDT
+  - BNBUSDT
+
+data:
+  raw_ohlcvl_path: data/raw_ohlcvl.csv
+  raw_sentiment_path: data/raw_sentiment.csv
+  # Optional diagnostics only. Historical HMM training uses OHLCV liquidity proxies.
+  raw_liquidity_path: data/raw_liquidity.csv
+  features_path: data/features.parquet
+  signals_path: data/hmm_signals.csv
+  object_store_signal_key: hmm_signals.csv
+  rolling_window: 30
+  min_periods: 5
+  max_liquidity_missing_fraction: 0.30
+
+cryptoquant:
+  window: day
+  market: spot
+  exchange: binance
+  limit: 100000
+  from: 2025-05-06
+  to: 2026-01-15
+
+coinstats:
+  mode: history
+
+binance:
+  depth_limit: 1000
+  transport: websocket
+  snapshot_date:
+
+model:
+  n_components: 3
+  covariance_type: diag
+  n_iter: 200
+  random_state: 42
+
+strategy:
+  signal_threshold: 0.70
+  max_asset_weight: 0.25
+  initial_cash: 100000
+  annualization_days: 365
+
+backtest:
+  results_dir: results
